@@ -11316,7 +11316,7 @@ section#contact form#contactForm :-ms-input-placeholder {
 }
 /* The Long Game overrides */
 header.masthead{background-image:linear-gradient(180deg,rgba(0,40,15,.55),rgba(0,60,25,.75)),url("../img/session/hero.jpg");background-position:center}
-header.masthead .masthead-heading{font-size:5rem;line-height:1}
+header.masthead .masthead-heading{font-size:clamp(2.5rem,12.5vw,5rem);line-height:1;overflow-wrap:break-word}
 @media (min-width:768px){header.masthead .masthead-heading{font-size:8rem}}
 .navbar-brand{font-family:Montserrat,sans-serif;font-weight:700;letter-spacing:.06em}
 .portfolio-item img{aspect-ratio:4/3;object-fit:cover;width:100%}
@@ -11331,3 +11331,9 @@ header.masthead .masthead-heading{font-size:5rem;line-height:1}
 .go-top{position:fixed;right:20px;bottom:20px;z-index:1050;width:56px;height:56px;border-radius:50%;background:#00732f;color:#fff;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:1.4rem;box-shadow:0 6px 20px rgba(0,0,0,.25);text-decoration:none}
 .go-top:hover{color:#fff;background:#005c25}
 .manifesto{font-size:1.35rem;line-height:1.7}
+
+/* Mobile fixes */
+html,body{overflow-x:hidden}
+.contact-mail{white-space:normal;word-break:break-word;max-width:100%;text-transform:none}
+@media (max-width:575px){.contact-mail{font-size:1rem;padding:1rem 1.25rem}.price-table td{font-size:1.15rem;padding:.9rem}.price-table th{padding:.75rem;font-size:.85rem}}
+@media (max-width:575px){.navbar-brand{font-size:.95rem;letter-spacing:.03em}section h2.section-heading{font-size:clamp(1.7rem,7.8vw,2.5rem);overflow-wrap:break-word}}
