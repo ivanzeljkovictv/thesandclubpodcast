@@ -11385,3 +11385,19 @@ header.masthead .btn-xl{padding:1.1rem .25rem;font-size:1rem;white-space:nowrap}
 /* Back to top: hidden on the first screen */
 .go-top{transition:opacity .2s,visibility .2s}
 .go-top.at-top{opacity:0;visibility:hidden}
+
+/* Sand accents, from the logo */
+:root{--sand:#e4c186}
+.btn-primary.btn-xl,.episode-watch{border:3px solid var(--sand)}
+.btn-primary.btn-xl:hover,.btn-primary.btn-xl:focus,.episode-watch:hover{border-color:#fff}
+.team-member img{border-color:var(--sand)}
+.timeline>li .timeline-image{border-color:var(--sand)}
+.timeline:before{background-color:var(--sand)}
+.fa-stack .fa-circle{overflow:visible}
+.fa-stack .fa-circle path{stroke:var(--sand);stroke-width:16px}
+.go-top,.gallery-zoom,.viewer-btn{border:2px solid var(--sand)}
+.section-heading:after{content:"";display:block;width:72px;height:4px;border-radius:2px;background:var(--sand);margin:.9rem auto 0}
+.price-table th{border-bottom:4px solid var(--sand)}
+#mainNav .navbar-nav .nav-item .nav-link.active,#mainNav .navbar-nav .nav-item .nav-link:hover{color:var(--sand)}
+#mainNav .navbar-toggler{border-color:var(--sand)}
+.btn-social{border:2px solid var(--sand)}
