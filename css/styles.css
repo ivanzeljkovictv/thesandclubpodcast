@@ -11344,3 +11344,19 @@ html,body{overflow-x:hidden}
 #mainNav .navbar-brand{padding:0}
 #mainNav .navbar-brand img{height:56px;width:auto}
 @media (min-width:992px){#mainNav .navbar-brand img{height:76px}#mainNav.navbar-shrink{padding-top:.6rem;padding-bottom:.6rem}#mainNav.navbar-shrink .navbar-brand img{height:60px}}
+
+/* Gallery: photos open in a viewer */
+.gallery-link{position:relative;display:block;cursor:zoom-in}
+.gallery-zoom{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;background:rgba(0,115,47,.9);color:#fff;display:flex;align-items:center;justify-content:center;transition:transform .2s}
+.gallery-link:hover .gallery-zoom,.gallery-link:focus-visible .gallery-zoom{transform:scale(1.15)}
+.viewer{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:rgba(0,20,8,.94)}
+.viewer-stage{width:100%;height:100%;overflow:auto;display:flex}
+.viewer-stage img{margin:auto;max-width:100%;max-height:100%;cursor:zoom-in}
+.viewer.zoomed .viewer-stage img{max-width:none;max-height:none;cursor:zoom-out}
+.viewer-btn{position:fixed;width:48px;height:48px;border-radius:50%;border:2px solid #fff;background:#00732f;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+.viewer-btn:hover{background:#005c25}
+.viewer-close{top:16px;right:16px}.viewer-prev{left:16px;top:calc(50% - 24px)}.viewer-next{right:16px;top:calc(50% - 24px)}
+
+/* Episode link, shown once data-youtube is filled in */
+.timeline-image a{display:block}
+.episode-watch{margin-top:1rem;text-transform:uppercase}

@@ -51,4 +51,63 @@ window.addEventListener('DOMContentLoaded', event => {
         });
     });
 
+    // Gallery: open the large photo, click it to zoom, arrows or swipe to move
+    const viewer = document.querySelector('#viewer');
+    const links = [...document.querySelectorAll('.gallery-link')];
+    if (viewer && viewer.showModal && links.length) {
+        const photo = viewer.querySelector('img');
+        const stage = viewer.querySelector('.viewer-stage');
+        let current = 0;
+        const show = index => {
+            current = (index + links.length) % links.length;
+            viewer.classList.remove('zoomed');
+            photo.src = links[current].href;
+            photo.alt = links[current].querySelector('img').alt;
+        };
+        links.forEach((link, index) => link.addEventListener('click', event => {
+            event.preventDefault();
+            show(index);
+            viewer.showModal();
+        }));
+        photo.addEventListener('click', event => {
+            const box = photo.getBoundingClientRect();
+            const x = (event.clientX - box.left) / box.width;
+            const y = (event.clientY - box.top) / box.height;
+            if (viewer.classList.toggle('zoomed')) {
+                stage.scrollTo(photo.offsetWidth * x - stage.clientWidth / 2, photo.offsetHeight * y - stage.clientHeight / 2);
+            }
+        });
+        stage.addEventListener('click', event => { if (event.target === stage) viewer.close(); });
+        viewer.querySelector('.viewer-close').addEventListener('click', () => viewer.close());
+        viewer.querySelector('.viewer-prev').addEventListener('click', () => show(current - 1));
+        viewer.querySelector('.viewer-next').addEventListener('click', () => show(current + 1));
+        viewer.addEventListener('keydown', event => {
+            if (event.key === 'ArrowLeft') show(current - 1);
+            if (event.key === 'ArrowRight') show(current + 1);
+        });
+        let startX = null;
+        stage.addEventListener('touchstart', event => { startX = event.touches.length === 1 ? event.touches[0].clientX : null; }, { passive: true });
+        stage.addEventListener('touchend', event => {
+            if (startX === null || viewer.classList.contains('zoomed')) return;
+            const moved = event.changedTouches[0].clientX - startX;
+            if (Math.abs(moved) > 50) show(current + (moved < 0 ? 1 : -1));
+        });
+    }
+
+    // Episodes: link the photo and add a button once data-youtube is filled in
+    document.querySelectorAll('.timeline > li[data-youtube]').forEach(item => {
+        const url = item.dataset.youtube.trim();
+        if (!url) return;
+        const link = () => Object.assign(document.createElement('a'), { href: url, target: '_blank', rel: 'noopener' });
+        const image = item.querySelector('.timeline-image img');
+        const imageLink = link();
+        imageLink.setAttribute('aria-label', 'Watch ' + item.querySelector('h4').textContent + ' on YouTube');
+        image.replaceWith(imageLink);
+        imageLink.append(image);
+        const button = link();
+        button.className = 'btn btn-primary episode-watch';
+        button.textContent = 'Watch on YouTube';
+        item.querySelector('.timeline-body').append(button);
+    });
+
 });
