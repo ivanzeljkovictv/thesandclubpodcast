@@ -11337,3 +11337,5 @@ html,body{overflow-x:hidden}
 .contact-mail{white-space:normal;word-break:break-word;max-width:100%;text-transform:none}
 @media (max-width:575px){.contact-mail{font-size:1rem;padding:1rem 1.25rem}.price-table td{font-size:1.15rem;padding:.9rem}.price-table th{padding:.75rem;font-size:.85rem}}
 @media (max-width:575px){.navbar-brand{font-size:.95rem;letter-spacing:.03em}section h2.section-heading{font-size:clamp(1.7rem,7.8vw,2.5rem);overflow-wrap:break-word}}
+
+.masthead-logo{margin:1.5rem auto 2.5rem;line-height:0}.masthead-logo img{width:clamp(200px,52vw,290px);height:auto;filter:drop-shadow(0 6px 18px rgba(0,0,0,.35))}
