@@ -11401,3 +11401,4 @@ header.masthead .btn-xl{padding:1.1rem .25rem;font-size:1rem;white-space:nowrap}
 #mainNav .navbar-nav .nav-item .nav-link.active,#mainNav .navbar-nav .nav-item .nav-link:hover{color:var(--sand)}
 #mainNav .navbar-toggler{border-color:var(--sand)}
 .btn-social{border:2px solid var(--sand)}
+.footer .row>div{text-wrap:balance}
