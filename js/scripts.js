@@ -29,6 +29,14 @@ window.addEventListener('DOMContentLoaded', event => {
     // Shrink the navbar when page is scrolled
     document.addEventListener('scroll', navbarShrink);
 
+    // Back to top button only appears after the first screen
+    const goTop = document.querySelector('.go-top');
+    if (goTop) {
+        const toggleGoTop = () => goTop.classList.toggle('at-top', window.scrollY < window.innerHeight * 0.6);
+        toggleGoTop();
+        document.addEventListener('scroll', toggleGoTop, { passive: true });
+    }
+
     //  Activate Bootstrap scrollspy on the main nav element
     const mainNav = document.body.querySelector('#mainNav');
     if (mainNav) {

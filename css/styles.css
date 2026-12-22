@@ -11366,9 +11366,22 @@ p,h1,h2,h3,h4,.section-subheading,.portfolio-caption-subheading,.price-table .wh
 
 /* Hero: logo and button share one width */
 header.masthead{--hero-w:min(343px,76vw)}
+@supports (height:1svh){header.masthead{--hero-w:min(343px,76vw,max(190px,(100svh - 362px)/1.157))}}/* everything down to the button fits the first screen */
 header.masthead .masthead-logo{margin:1.25rem auto 1.5rem}
 header.masthead .masthead-logo img{width:calc(var(--hero-w)*1.0142)}/* 7px of clear space on each side of the file */
 header.masthead .btn-xl{width:var(--hero-w);padding-left:.5rem;padding-right:.5rem}
 header.masthead .masthead-subheading{margin-bottom:.75rem}
 header.masthead .h4{margin-bottom:1.75rem!important}
 @media (min-width:768px){header.masthead{padding-top:8.25rem;padding-bottom:5rem}}
+@media (max-width:767px){
+header.masthead{min-height:100svh;padding-top:7.4rem;padding-bottom:2rem;--hero-w:min(343px,76vw)}
+header.masthead .masthead-subheading{margin-bottom:.5rem}
+header.masthead .masthead-logo{margin:.75rem auto 1.1rem}
+header.masthead .h4{margin-bottom:1.1rem!important}
+header.masthead .btn-xl{padding:1.1rem .25rem;font-size:1rem;white-space:nowrap}
+@supports (height:1svh){header.masthead{--hero-w:min(343px,76vw,max(190px,(100svh - 346px)/1.157))}}
+}
+
+/* Back to top: hidden on the first screen */
+.go-top{transition:opacity .2s,visibility .2s}
+.go-top.at-top{opacity:0;visibility:hidden}
