@@ -11360,3 +11360,15 @@ html,body{overflow-x:hidden}
 /* Episode link, shown once data-youtube is filled in */
 .timeline-image a{display:block}
 .episode-watch{margin-top:1rem;text-transform:uppercase}
+
+/* Even lines: no single word left hanging */
+p,h1,h2,h3,h4,.section-subheading,.portfolio-caption-subheading,.price-table .what{text-wrap:balance}
+
+/* Hero: logo and button share one width */
+header.masthead{--hero-w:min(343px,76vw)}
+header.masthead .masthead-logo{margin:1.25rem auto 1.5rem}
+header.masthead .masthead-logo img{width:calc(var(--hero-w)*1.0142)}/* 7px of clear space on each side of the file */
+header.masthead .btn-xl{width:var(--hero-w);padding-left:.5rem;padding-right:.5rem}
+header.masthead .masthead-subheading{margin-bottom:.75rem}
+header.masthead .h4{margin-bottom:1.75rem!important}
+@media (min-width:768px){header.masthead{padding-top:8.25rem;padding-bottom:5rem}}
