@@ -11402,3 +11402,20 @@ header.masthead .btn-xl{padding:1.1rem .25rem;font-size:1rem;white-space:nowrap}
 #mainNav .navbar-toggler{border-color:var(--sand)}
 .btn-social{border:2px solid var(--sand)}
 .footer .row>div{text-wrap:balance}
+
+/* Section backgrounds: sand and green take turns with white */
+#services{background:#f7ecd8}
+#portfolio{background:#00732f!important}
+#team{background:var(--sand)!important}
+section#contact{background:#004d1f}
+#mainNav.navbar-shrink{background-color:#004d1f}
+@media (max-width:991px){#mainNav{background-color:#004d1f}}
+.footer{background:var(--sand)}
+#services .text-muted,#team .text-muted{color:#40443a!important}
+#portfolio .section-heading{color:#fff}
+#portfolio .section-subheading,#contact .section-subheading{color:#f7ecd8!important}
+#portfolio .portfolio-item{border-radius:8px;overflow:hidden;box-shadow:0 8px 24px rgba(0,30,10,.25)}
+#services .section-heading:after,#team .section-heading:after{background:#00732f}
+#team .team-member img{border-color:#fff}
+#team .btn-social{background:#00732f;border-color:#fff}
+#team .btn-social:hover{background:#004d1f}
