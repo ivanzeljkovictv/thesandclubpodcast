@@ -11461,3 +11461,12 @@ section#contact{background:#004d1f}
 
 /* Phone: keep the footer credit clear of the back to top button */
 @media (max-width:575px){.footer{padding-bottom:5.75rem!important}}
+
+/* Menu: YouTube and Spotify links first */
+#mainNav .navbar-nav .nav-link{white-space:nowrap}
+#mainNav .navbar-nav .nav-item .nav-play{color:var(--sand)}
+#mainNav .navbar-nav .nav-item .nav-play:hover{color:#fff}
+.nav-watch-phone{margin-left:auto;margin-right:.6rem;padding:.6rem .75rem;border:1px solid var(--sand);border-radius:.375rem;color:var(--sand);font-family:Montserrat,sans-serif;font-weight:700;font-size:.8rem;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.nav-watch-phone:hover{color:#fff}
+@media (min-width:992px){.nav-watch-phone{display:none}#mainNav .navbar-nav .nav-item{margin-right:.35rem}#mainNav .navbar-nav .nav-item .nav-link{font-size:.72rem;letter-spacing:.02em;padding-left:.35rem;padding-right:.35rem}}
+@media (min-width:1200px){#mainNav .navbar-nav .nav-item{margin-right:.75rem}#mainNav .navbar-nav .nav-item .nav-link{font-size:.85rem}}
