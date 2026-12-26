@@ -102,20 +102,22 @@ window.addEventListener('DOMContentLoaded', event => {
         });
     }
 
-    // Episodes: link the photo and add a button once data-youtube is filled in
+    // Episodes: add Watch / Listen buttons once data-youtube / data-spotify are filled in
     document.querySelectorAll('.timeline > li[data-youtube]').forEach(item => {
-        const url = item.dataset.youtube.trim();
-        if (!url) return;
-        const link = () => Object.assign(document.createElement('a'), { href: url, target: '_blank', rel: 'noopener' });
+        const yt = (item.dataset.youtube || '').trim();
+        const sp = (item.dataset.spotify || '').trim();
+        if (!yt && !sp) return;
+        const link = url => Object.assign(document.createElement('a'), { href: url, target: '_blank', rel: 'noopener' });
         const image = item.querySelector('.timeline-image img');
-        const imageLink = link();
-        imageLink.setAttribute('aria-label', 'Watch ' + item.querySelector('h4').textContent + ' on YouTube');
+        const imageLink = link(yt || sp);
+        imageLink.setAttribute('aria-label', (yt ? 'Watch ' : 'Listen to ') + item.querySelector('h4').textContent);
         image.replaceWith(imageLink);
         imageLink.append(image);
-        const button = link();
-        button.className = 'btn btn-primary episode-watch';
-        button.textContent = 'Watch on YouTube';
-        item.querySelector('.timeline-body').append(button);
+        const box = document.createElement('div');
+        box.className = 'episode-links';
+        if (yt) { const b = link(yt); b.className = 'btn btn-primary episode-watch'; b.innerHTML = '<i class="fab fa-youtube" aria-hidden="true"></i> Watch'; box.append(b); }
+        if (sp) { const b = link(sp); b.className = 'btn episode-listen'; b.innerHTML = '<i class="fab fa-spotify" aria-hidden="true"></i> Listen'; box.append(b); }
+        item.querySelector('.timeline-body').append(box);
     });
 
 });
